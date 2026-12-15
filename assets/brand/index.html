@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Happy Frog — brand sheet</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fbf6ea;color:#17301f}
+section{padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.dark{background:#17301f}
+.lime{background:#a6d84b}
+h2{width:100%;margin:0;font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.dark h2{color:#fbf6ea}
+</style></head>
+<body>
+<section><h2>Logo — light</h2><img src="logo-horizontal.svg" width="520" alt=""><img src="logo-stacked.svg" width="280" alt=""></section>
+<section class="dark"><h2>Logo — dark</h2><img src="logo-horizontal-cream.svg" width="520" alt=""><img src="mark-cream.svg" width="120" alt=""></section>
+<section><h2>Marks</h2><img src="mark.svg" width="160" alt=""><img src="mark-ink.svg" width="160" alt=""><img src="mark.svg" width="48" alt=""><img src="mark.svg" width="24" alt=""></section>
+<section id="g"><h2>Graphics</h2></section>
+<section class="dark" id="g2" style="--accent:#a6d84b;color:#fbf6ea"><h2>Graphics on dark</h2></section>
+<script>
+fetch('icons.svg').then(r=>r.text()).then(t=>{
+  document.body.insertAdjacentHTML('afterbegin', t);
+  const ids=[...document.querySelectorAll('symbol')].map(s=>s.id);
+  for (const sec of ['g','g2']) document.getElementById(sec).insertAdjacentHTML('beforeend',
+    ids.map(id=>`<figure style="margin:0;text-align:center"><svg width="96" height="96"><use href="#${id}"/></svg><figcaption style="font-size:12px;opacity:.6">${id}</figcaption></figure>`).join(''));
+});
+</script>
+</body></html>
