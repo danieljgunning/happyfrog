@@ -172,7 +172,7 @@
   <div class="wrap split">
     <div class="split__media reveal">
       <div class="photo-stack">
-        <img src="assets/img/cafe.webp" alt="Three plates of colourful vegetarian food: tacos, nachos and a loaded potato with Greek salad" class="photo-stack__main" loading="lazy">
+        <img src="assets/img/news-hope.webp" alt="The Happy Frog team smiling behind the café counter" class="photo-stack__main" loading="lazy">
         <div class="stamp" aria-hidden="true">
           <svg viewBox="0 0 200 200" class="stamp__ring"><defs><path id="stampPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
             <text><textPath href="#stampPath" textLength="500" lengthAdjust="spacing">café ✿ grocery ✿ homewares ✿ catering ✿ </textPath></text></svg>
@@ -356,10 +356,13 @@
 <footer class="footer">
   <div class="wrap footer__top">
     <img src="assets/brand/logo-horizontal-cream.svg" alt="The Happy Frog" width="200" height="48" class="footer__logo">
-    <!-- TODO: wire up to the client's Mailchimp list action URL -->
-    <form class="newsletter" onsubmit="event.preventDefault(); this.classList.add('is-done');">
+    <!-- Mailchimp list from the old site; opens Mailchimp's confirmation in a new tab -->
+    <form class="newsletter" action="https://thehappyfrog.us22.list-manage.com/subscribe/post?u=268f52ffa832b9d0bc6f22e04&amp;id=698c4896bc&amp;f_id=00b2c2e1f0" method="post" target="_blank" onsubmit="setTimeout(() => this.classList.add('is-done'), 50);">
+      <label class="sr-only" for="nlName">First name</label>
+      <input id="nlName" name="FNAME" type="text" placeholder="First name" required autocomplete="given-name" class="newsletter__name">
       <label class="sr-only" for="nlEmail">Email</label>
-      <input id="nlEmail" type="email" placeholder="Get recipes &amp; news by email" required autocomplete="email">
+      <input id="nlEmail" name="EMAIL" type="email" placeholder="Email for recipes &amp; news" required autocomplete="email">
+      <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_268f52ffa832b9d0bc6f22e04_698c4896bc" tabindex="-1" value=""></div>
       <button class="btn btn--lime" type="submit">Join</button>
       <p class="newsletter__thanks">You’re in! 🐸</p>
     </form>
@@ -367,9 +370,9 @@
   <div class="wrap footer__bottom">
     <div class="socials">
       <a href="https://www.instagram.com/thehappyfrogcoffs/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><!-- TODO: real Facebook URL -->
+      <a href="https://www.facebook.com/TheHappyFrogCoffs" target="_blank" rel="noopener">Facebook</a>
       <a href="https://thehappyfrog.com.au/news/">Recipes &amp; news</a>
-      <a href="https://thehappyfrog.com.au/" target="_blank" rel="noopener">Gift vouchers</a><!-- TODO: gift voucher link -->
+      <a href="https://giftup.app/place-order/3726495b-12bf-4e6c-8b54-f65798859c7a" target="_blank" rel="noopener">Gift vouchers</a>
     </div>
     <p>© <span id="year"></span> The Happy Frog · <a href="https://thehappyfrog.com.au/terms-and-conditions/">Terms</a> · <a href="https://thehappyfrog.com.au/privacy-policy/">Privacy</a></p>
   </div>

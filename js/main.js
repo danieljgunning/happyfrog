@@ -64,7 +64,13 @@
   const heroFacts = document.getElementById('heroFacts');
   const footer = document.querySelector('.footer');
   let pastHero = false, atFooter = false;
-  const syncDock = () => dock.classList.toggle('is-shown', pastHero && !atFooter);
+  let scrollingDown = false, lastY = scrollY;
+  const syncDock = () => dock.classList.toggle('is-shown', pastHero && !atFooter && !scrollingDown);
+  // tuck the dock away while reading downwards so it never sits on top of content; bring it back on scroll up
+  addEventListener('scroll', () => {
+    const y = scrollY, dy = y - lastY;
+    if (Math.abs(dy) > 6) { scrollingDown = dy > 0; lastY = y; syncDock(); }
+  }, { passive: true });
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; syncDock(); }).observe(heroFacts);
   new IntersectionObserver(([e]) => { atFooter = e.isIntersecting; syncDock(); }).observe(footer);
 
@@ -100,7 +106,7 @@
     document.querySelectorAll('[data-status-text]').forEach(el => el.textContent = msg);
     document.querySelectorAll('[data-status-short]').forEach(el => el.textContent = open ? 'Open now' : 'Closed');
     document.querySelectorAll('[data-today-hours]').forEach(el =>
-      el.textContent = today ? `Today ${fmt(today[0])} – ${fmt(today[1])} · all hours →` : 'Closed today · all hours →');
+      el.textContent = today && t < today[1] ? `Today ${fmt(today[0])} – ${fmt(today[1])} · all hours →` : 'See all opening hours →');
     document.querySelectorAll('.hours tr').forEach(tr =>
       tr.classList.toggle('is-today', tr.dataset.days.split(',').includes(String(day))));
   }
