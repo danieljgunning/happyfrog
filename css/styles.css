@@ -134,8 +134,9 @@ p { margin: 0 0 1em; }
 .hero__dot { width: 14px; height: 14px; flex: none; margin: 0 4px; }
 .hero__facts li.is-open b { color: var(--lime); }
 .hero__facts li.is-closed b { color: var(--peach); }
-.hero__title .line { display: block; overflow: hidden; padding-bottom: .06em; }
-.hero__title .line > span { display: inline-block; transform: translateY(110%); animation: rise 1s var(--ease) forwards; }
+/* the mask needs room for descenders and the underline; negative margins keep the line spacing unchanged */
+.hero__title .line { display: block; overflow: hidden; padding: .06em .2em .34em .06em; margin: -.06em -.2em -.28em -.06em; }
+.hero__title .line > span { display: inline-block; transform: translateY(150%); animation: rise 1s var(--ease) forwards; }
 .hero__title .line:nth-child(2) > span { animation-delay: .15s; }
 @keyframes rise { to { transform: none; } }
 .scribble { position: relative; color: var(--lime) !important; font-style: italic; font-weight: 500; }
