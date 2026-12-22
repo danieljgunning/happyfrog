@@ -435,6 +435,9 @@ address { font-style: normal; display: grid; gap: .4rem; margin-bottom: 1.6rem; 
   .stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 1rem; border-radius: 14px; }
   .stats dd { margin: 0; font-size: 1.1rem; }
   .hero__bowls { display: none; }
+  .price-tag { width: 84px !important; height: 84px !important; font-size: 1.15rem; bottom: 3%; }
+  .price-tag b { font-size: 1.8rem; }
+  .price-tag__icon { width: 20px; height: 20px; }
   .photo-stack__note { right: .5rem; }
   .stamp { width: 104px; height: 104px; top: -26px; left: -10px; }
   .dock { left: .75rem; right: .75rem; bottom: .75rem; justify-content: space-between; }
