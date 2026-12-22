@@ -344,9 +344,13 @@
         <details><summary>Toilets</summary><p>Public toilets (accessible, with baby change) are right across the road.</p></details>
       </div>
     </div>
-    <div class="visit__map reveal">
-      <iframe title="Map showing The Happy Frog, 16 Park Ave Coffs Harbour" src="https://maps.google.com/maps?q=16%20Park%20Ave%2C%20Coffs%20Harbour%20NSW%202450&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
+    <figure class="visit__map reveal">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Happy+Frog+16+Park+Ave+Coffs+Harbour+NSW+2450" target="_blank" rel="noopener">
+        <img src="assets/map.svg" width="640" height="560" loading="lazy" alt="Map: The Happy Frog is on Park Ave, between Grafton St and Gordon St, by the corner of Little St. Multi-storey parking is close by.">
+        <span class="visit__map-cta">Open in Google Maps <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -356,24 +360,12 @@
 <footer class="footer">
   <div class="wrap footer__top">
     <img src="assets/brand/logo-horizontal-cream.svg" alt="The Happy Frog" width="200" height="48" class="footer__logo">
-    <!-- Mailchimp list from the old site; opens Mailchimp's confirmation in a new tab -->
-    <form class="newsletter" action="https://thehappyfrog.us22.list-manage.com/subscribe/post?u=268f52ffa832b9d0bc6f22e04&amp;id=698c4896bc&amp;f_id=00b2c2e1f0" method="post" target="_blank" onsubmit="setTimeout(() => this.classList.add('is-done'), 50);">
-      <label class="sr-only" for="nlName">First name</label>
-      <input id="nlName" name="FNAME" type="text" placeholder="First name" required autocomplete="given-name" class="newsletter__name">
-      <label class="sr-only" for="nlEmail">Email</label>
-      <input id="nlEmail" name="EMAIL" type="email" placeholder="Email for recipes &amp; news" required autocomplete="email">
-      <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_268f52ffa832b9d0bc6f22e04_698c4896bc" tabindex="-1" value=""></div>
-      <button class="btn btn--lime" type="submit">Join</button>
-      <p class="newsletter__thanks">You’re in! 🐸</p>
-    </form>
-  </div>
-  <div class="wrap footer__bottom">
     <div class="socials">
       <a href="https://www.instagram.com/thehappyfrogcoffs/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/TheHappyFrogCoffs" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://thehappyfrog.com.au/news/">Recipes &amp; news</a>
-      <a href="https://giftup.app/place-order/3726495b-12bf-4e6c-8b54-f65798859c7a" target="_blank" rel="noopener">Gift vouchers</a>
     </div>
+  </div>
+  <div class="wrap footer__bottom">
     <p>© <span id="year"></span> The Happy Frog · <a href="https://thehappyfrog.com.au/terms-and-conditions/">Terms</a> · <a href="https://thehappyfrog.com.au/privacy-policy/">Privacy</a></p>
   </div>
 </footer>
